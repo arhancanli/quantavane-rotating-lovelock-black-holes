@@ -1,0 +1,19 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'run_and_check.sh', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Every program prints one line that begins with RESULT. run_and_check.sh counts the lines and ends with exit code 1 if anything is wrong.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Four programs with their controls, four result lines, all passed
+        run: ./run_and_check.sh
